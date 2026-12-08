@@ -134,7 +134,7 @@ class PersistentStore(context: Context) {
             UUID.fromString("a0100000-1034-49ce-abbe-8fb26e433894"),
             UUID.fromString("a0100001-1034-49ce-abbe-8fb26e433894"),
             UUID.fromString("a0010000-1034-49ce-abbe-8fb26e433894"),
-            10.seconds,
+            5.seconds,
         )
 
         val json = prefs.getString(BLE_CLIENT_CONFIG_KEY, null) ?: return default

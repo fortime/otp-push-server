@@ -70,6 +70,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        if (appContext.persistentStore.isBleEnabled() && !appContext.persistentStore.isBleServerMode() && appContext.bleDevices.isEmpty() && !appContext.bleScanning) {
+            sendBroadcast(IntentManager(applicationContext).genBleScanningToggleBroadcastIntent(true))
+        }
+    }
+
     private fun blePermissionCallback(permissions: Map<String, @JvmSuppressWildcards Boolean>) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val advertiseGranted = permissions[Manifest.permission.BLUETOOTH_ADVERTISE] == true
